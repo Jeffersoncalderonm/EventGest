@@ -1,0 +1,60 @@
+@page "/attendance"
+@using EventManagement.Models
+@using EventManagement.Services
+@inject ISessionService SessionService
+@inject NavigationManager NavigationManager
+
+<h3>Mis Eventos</h3>
+
+@if (_userName == null)
+{
+    <div class="alert alert-warning">
+        Por favor, <a href="/register">regístrate</a> primero para ver tus eventos.
+    </div>
+}
+else
+{
+    <h4>Bienvenido, @_userName</h4>
+
+    @if (_registeredEvents.Any())
+    {
+        <div class="row">
+            @foreach (var evt in _registeredEvents)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@evt.Title</h5>
+                            <p class="card-text">@evt.Description</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">@evt.Date.ToShortDateString()</small>
+                                <small class="text-muted">@evt.Location</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No te has registrado en ningún evento todavía.
+            <a href="/">Ver eventos disponibles</a>
+        </div>
+    }
+}
+
+@code {
+    private string? _userName;
+    private List<Event> _registeredEvents = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _userName = await SessionService.GetUserNameAsync();
+        if (_userName != null)
+        {
+            _registeredEvents = await SessionService.GetRegisteredEventsAsync();
+        }
+    }
+}

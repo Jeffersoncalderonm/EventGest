@@ -1,0 +1,62 @@
+@using EventManagement.Models
+@using EventManagement.Services
+@inject ISessionService SessionService
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">@Event.Title</h5>
+        <p class="card-text">@Event.Description</p>
+        <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">@Event.Date.ToShortDateString()</small>
+            <small class="text-muted">@Event.Location</small>
+        </div>
+        <div class="mt-2">
+            <small class="text-muted">
+                Asistentes: @Event.CurrentAttendees / @Event.MaxAttendees
+            </small>
+        </div>
+        @if (!Event.IsFullyBooked && !IsRegistered)
+        {
+            <button class="btn btn-primary mt-2" @onclick="RegisterForEventAsync">
+                Registrarse
+            </button>
+        }
+        else if (IsRegistered)
+        {
+            <div class="alert alert-success mt-2">
+                Ya estás registrado
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning mt-2">
+                Evento completo
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Event Event { get; set; }
+
+    [Parameter]
+    public EventCallback<Event> OnRegister { get; set; }
+
+    private bool IsRegistered;
+
+    protected override async Task OnInitializedAsync()
+    {
+        IsRegistered = await SessionService.IsRegisteredForEventAsync(Event.Id);
+    }
+
+    private async Task RegisterForEventAsync()
+    {
+        if (!Event.IsFullyBooked && !IsRegistered)
+        {
+            await SessionService.RegisterForEventAsync(Event);
+            IsRegistered = true;
+            await OnRegister.InvokeAsync(Event);
+        }
+    }
+}

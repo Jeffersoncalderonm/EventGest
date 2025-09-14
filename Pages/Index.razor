@@ -1,0 +1,53 @@
+@page "/"
+@using EventManagement.Models
+@using EventManagement.Components
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using System.Collections.Generic
+
+<h1>Eventos Disponibles</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <Virtualize Items="@_events" Context="eventItem">
+            <EventCard Event="@eventItem" OnRegister="HandleEventRegistration" />
+        </Virtualize>
+    </div>
+</div>
+
+@code {
+    private List<Event> _events = new();
+
+    protected override void OnInitialized()
+    {
+        // Datos de ejemplo - en una aplicación real vendrían de una API
+        _events = new List<Event>
+        {
+            new Event 
+            { 
+                Id = 1, 
+                Title = "Conferencia de Desarrollo Web", 
+                Description = "Aprende las últimas tecnologías web",
+                Date = DateTime.Now.AddDays(7),
+                Location = "Madrid",
+                MaxAttendees = 100,
+                CurrentAttendees = 50
+            },
+            new Event 
+            { 
+                Id = 2, 
+                Title = "Workshop de Blazor", 
+                Description = "Desarrollo web con Blazor y .NET",
+                Date = DateTime.Now.AddDays(14),
+                Location = "Barcelona",
+                MaxAttendees = 50,
+                CurrentAttendees = 45
+            }
+        };
+    }
+
+    private void HandleEventRegistration(Event evt)
+    {
+        evt.CurrentAttendees++;
+        StateHasChanged();
+    }
+}

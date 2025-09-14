@@ -1,0 +1,52 @@
+@page "/register"
+@using EventManagement.Services
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@inject ISessionService SessionService
+@inject NavigationManager NavigationManager
+
+<h3>Registro</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <EditForm Model="@_registrationModel" OnValidSubmit="HandleValidSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <InputText id="name" class="form-control" @bind-Value="_registrationModel.Name" />
+                <ValidationMessage For="@(() => _registrationModel.Name)" />
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="email">Email:</label>
+                <InputText id="email" class="form-control" @bind-Value="_registrationModel.Email" />
+                <ValidationMessage For="@(() => _registrationModel.Email)" />
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">Registrarse</button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private RegistrationModel _registrationModel = new();
+
+    private class RegistrationModel
+    {
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        [StringLength(50, ErrorMessage = "El nombre no puede tener más de 50 caracteres")]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El email es obligatorio")]
+        [EmailAddress(ErrorMessage = "El email no es válido")]
+        public string Email { get; set; } = string.Empty;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        await SessionService.SetUserNameAsync(_registrationModel.Name);
+        NavigationManager.NavigateTo("/");
+    }
+}
