@@ -23,26 +23,30 @@ Eventgest es una aplicación web moderna desarrollada con Blazor WebAssembly que
 ```
 EventGest/
 ├── Components/
-│   └── EventCard.razor           # Componente reutilizable para mostrar eventos
+│   └── EventCard.razor           # Componente para mostrar información de eventos
 ├── Models/
-│   └── Event.cs                 # Modelo de datos para eventos
+│   └── Event.cs                  # Modelo de datos principal para los eventos
 ├── Pages/
-│   ├── Index.razor              # Página principal con resumen del sistema
-│   ├── CreateEvent.razor        # Formulario para crear nuevos eventos
-│   ├── ListEvent.razor          # Listado general de eventos registrados
-│   ├── Attendance.razor         # Página para ver eventos a los que el usuario está inscrito
-│   ├── Register.razor           # Registro de participantes o usuarios
-│   ├── Badges.razor             # Generación de escarapelas para los asistentes
-│   ├── TypePattern.razor        # Gestión de tipos o categorías de eventos
-│   ├── Hotels.razor             # Gestión de hoteles asociados
-│   ├── Airlines.razor           # Control de aerolíneas y logística de vuelos
-│   ├── Commissions.razor        # Módulo de gestión de comisiones o cotizaciones
-│   └── Audit.razor              # Página para auditoría y control de roles
+│   ├── Index.razor               # Página principal del sistema
+│   ├── NewEvent.razor            # Creación de nuevos eventos
+│   ├── ListEvent.razor           # Listado general de eventos creados
+│   ├── Attendance.razor          # Control de asistencia a eventos
+│   ├── Register.razor            # Registro de usuarios o participantes
+│   ├── Facilities.razor          # Registro de instalaciones o lugares de eventos
+│   ├── Hotel.razor               # Registro y reservas de hoteles para participantes
+│   ├── ListInscriptions.razor    # Listado de inscripciones de usuarios
+│   ├── Badges.razor              # Generación de escarapelas o identificaciones
+│   ├── TypePattern.razor         # Gestión de categorías o tipos de eventos
+│   ├── Contact.razor             # Página de contacto o soporte
+│   └── NotFound.razor            # Página de error 404 personalizada
 ├── Services/
-│   └── SessionService.cs        # Servicio de gestión de sesión y almacenamiento local
+│   ├── EventService.cs           # Lógica para manejar eventos
+│   └── ISessionService.cs        # Interfaz para manejo de sesión
 └── Shared/
-    ├── NavMenu.razor            # Menú lateral de navegación
-    └── MainLayout.razor         # Estructura general con barra superior y contenido principal
+    ├── NavMenu.razor             # Menú lateral de navegación
+    ├── NavMenu.razor.css         # Estilos del menú de navegación
+    └── MainLayout.razor          # Estructura principal de la aplicación
+
 ```
 
 ## 🚀 Instalación y Ejecución
