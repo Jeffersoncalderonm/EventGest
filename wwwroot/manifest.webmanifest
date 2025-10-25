@@ -1,6 +1,6 @@
 {
-  "name": "EventManagement",
-  "short_name": "EventManagement",
+  "name": "EventGest",
+  "short_name": "EventGest",
   "id": "./",
   "start_url": "./",
   "display": "standalone",
@@ -14,7 +14,7 @@
       "sizes": "512x512"
     },
     {
-      "src": "icon-192.png",
+      "src": "logo.png",
       "type": "image/png",
       "sizes": "192x192"
     }

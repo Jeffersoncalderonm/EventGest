@@ -1,53 +1,107 @@
 @page "/"
-@using EventManagement.Models
-@using EventManagement.Components
+@using EventGest.Models
 @using Microsoft.AspNetCore.Components.Web.Virtualization
-@using System.Collections.Generic
 
-<h1>Eventos Disponibles</h1>
+<div class="container py-5">
+    <!-- Encabezado principal -->
+    <div class="text-center mb-8">
+        <!-- 🔹 Logo de la app -->
+        <img src="logo.png" alt="Logo EventGest" class="logo-img mb-3" />
 
-<div class="row">
-    <div class="col-md-8">
-        <Virtualize Items="@_events" Context="eventItem">
-            <EventCard Event="@eventItem" OnRegister="HandleEventRegistration" />
-        </Virtualize>
+        <h2 class="fw-bold text-success">
+            Bienvenido al Panel de Administración EVENTGEST
+        </h2>
+        <p class="text-muted mb-2">
+            Plataforma integral de gestión de eventos | Desarrollada por practicantes SENA
+        </p>
+
+        <hr class="mx-auto w-25" />
+
+        <p class="text-secondary">
+            <strong>EventGest 1.0</strong> es la evolución de la aplicación <strong>Eventos</strong>,
+            diseñada para brindar una experiencia moderna, ágil y completa.
+            Desde aquí podrás administrar participantes, logística, proveedores y auditorías
+            en un solo panel centralizado.
+        </p>
+    </div>
+
+    <!-- Sección de módulos principales -->
+    <div class="row g-4 text-center justify-content-center">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100 rounded-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                    <h6 class="mt-3 fw-bold">Gestión de Eventos</h6>
+                    <p class="text-muted small mb-0">
+                        Crea, edita y administra eventos de forma rápida y sencilla.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100 rounded-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-people fs-1 text-success"></i>
+                    <h6 class="mt-3 fw-bold">Control de Participantes</h6>
+                    <p class="text-muted small mb-0">
+                        Registra, gestiona inscripciones y genera escarapelas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100 rounded-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-truck fs-1 text-warning"></i>
+                    <h6 class="mt-3 fw-bold">Logística Integrada</h6>
+                    <p class="text-muted small mb-0">
+                        Administra hoteles, aerolíneas e instalaciones desde un solo lugar.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100 rounded-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-bar-chart-line fs-1 text-danger"></i>
+                    <h6 class="mt-3 fw-bold">Reportes y Auditoría</h6>
+                    <p class="text-muted small mb-0">
+                        Visualiza métricas, genera informes y controla tu gestión.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie del dashboard -->
+    <div class="text-center mt-5 text-muted small">
+        <p>© 2025 EventGest | Softline S.A</p>
     </div>
 </div>
 
-@code {
-    private List<Event> _events = new();
-
-    protected override void OnInitialized()
-    {
-        // Datos de ejemplo - en una aplicación real vendrían de una API
-        _events = new List<Event>
-        {
-            new Event 
-            { 
-                Id = 1, 
-                Title = "Conferencia de Desarrollo Web", 
-                Description = "Aprende las últimas tecnologías web",
-                Date = DateTime.Now.AddDays(7),
-                Location = "Madrid",
-                MaxAttendees = 100,
-                CurrentAttendees = 50
-            },
-            new Event 
-            { 
-                Id = 2, 
-                Title = "Workshop de Blazor", 
-                Description = "Desarrollo web con Blazor y .NET",
-                Date = DateTime.Now.AddDays(14),
-                Location = "Barcelona",
-                MaxAttendees = 50,
-                CurrentAttendees = 45
-            }
-        };
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    private void HandleEventRegistration(Event evt)
-    {
-        evt.CurrentAttendees++;
-        StateHasChanged();
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
-}
+
+    /* 🔹 Estilo del logo */
+    .logo-img {
+        width: 140px;
+        height: auto;
+        border-radius: 12px;
+        filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.15));
+        transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+</style>

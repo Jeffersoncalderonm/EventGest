@@ -1,0 +1,91 @@
+@page "/facilities"
+@using Microsoft.AspNetCore.Components.Forms
+
+<h3 class="text-center mb-4 text-orange-600">Registro de Instalaciones</h3>
+
+<div class="row">
+    <!-- FORMULARIO -->
+    <div class="col-md-7">
+        <EditForm Model="@_facility" OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group mb-3">
+                <label>Nombre de la instalación</label>
+                <InputText class="form-control" @bind-Value="_facility.Name" placeholder="Ej: Auditorio Central" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Ubicación (dirección exacta)</label>
+                <InputText class="form-control" @bind-Value="_facility.Address" 
+                           placeholder="Ej: Cra 50 #45-80 Medellín"
+                           @oninput="UpdateMap" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Capacidad</label>
+                <InputNumber class="form-control" @bind-Value="_facility.Capacity" placeholder="Ej: 200" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Descripción</label>
+                <InputTextArea class="form-control" @bind-Value="_facility.Description" rows="4" placeholder="Ej: Espacio con aire acondicionado y sonido integrado" />
+            </div>
+
+            <button type="submit" class="btn btn-warning text-white mt-2">
+                Registrar Instalación
+            </button>
+        </EditForm>
+    </div>
+
+    <!-- MAPA Y RESUMEN -->
+    <div class="col-md-5">
+        <div class="card p-3 shadow-sm border-0">
+            <h5 class="text-orange-600">📍 Ubicación en el mapa</h5>
+            <iframe
+                width="100%"
+                height="250"
+                frameborder="0"
+                style="border:0"
+                allowfullscreen
+                src="@MapUrl">
+            </iframe>
+
+            <div class="mt-3">
+                <h5 class="text-orange-600">Resumen de la instalación</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Nombre:</strong> @_facility.Name</li>
+                    <li><strong>Dirección:</strong> @_facility.Address</li>
+                    <li><strong>Capacidad:</strong> @_facility.Capacity</li>
+                    <li><strong>Descripción:</strong> @_facility.Description</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private FacilityModel _facility = new();
+    private string MapUrl = "https://www.google.com/maps?q=Medellín&output=embed";
+
+    private class FacilityModel
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
+        public int Capacity { get; set; }
+        public string Description { get; set; } = string.Empty;
+    }
+
+    private void UpdateMap(ChangeEventArgs e)
+    {
+        string address = e.Value?.ToString() ?? "Medellín";
+        string encodedAddress = Uri.EscapeDataString(address);
+        MapUrl = $"https://www.google.com/maps?q={encodedAddress}&output=embed";
+    }
+
+    private void HandleSubmit()
+    {
+        Console.WriteLine($"Instalación registrada: {_facility.Name} en {_facility.Address}");
+        // Aquí podrías guardar los datos en tu base de datos o API
+    }
+}

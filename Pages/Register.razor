@@ -1,5 +1,5 @@
 @page "/register"
-@using EventManagement.Services
+@using EventGest.Services
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Forms
 @inject ISessionService SessionService
@@ -7,26 +7,67 @@
 
 <h3>Registro</h3>
 
-<div class="row">
-    <div class="col-md-6">
-        <EditForm Model="@_registrationModel" OnValidSubmit="HandleValidSubmit">
-            <DataAnnotationsValidator />
-            <ValidationSummary />
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+            <h3 class="text-center text-orange mb-4">📝 Registro de Participante</h3>
 
-            <div class="form-group">
-                <label for="name">Nombre:</label>
-                <InputText id="name" class="form-control" @bind-Value="_registrationModel.Name" />
-                <ValidationMessage For="@(() => _registrationModel.Name)" />
+            <EditForm Model="@_registrationModel" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label fw-bold">Nombre completo</label>
+                        <InputText id="name" class="form-control" @bind-Value="_registrationModel.Name" />
+                        <ValidationMessage For="@(() => _registrationModel.Name)" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label fw-bold">Correo electrónico</label>
+                        <InputText id="email" type="email" class="form-control" @bind-Value="_registrationModel.Email" />
+                        <ValidationMessage For="@(() => _registrationModel.Email)" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label fw-bold">Teléfono</label>
+                        <InputText id="phone" class="form-control" @bind-Value="_registrationModel.Phone" />
+                        <ValidationMessage For="@(() => _registrationModel.Phone)" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="city" class="form-label fw-bold">Ciudad</label>
+                        <InputText id="city" class="form-control" @bind-Value="_registrationModel.City" />
+                        <ValidationMessage For="@(() => _registrationModel.City)" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="password" class="form-label fw-bold">Contraseña</label>
+                        <InputText id="password" type="password" class="form-control" @bind-Value="_registrationModel.Password" />
+                        <ValidationMessage For="@(() => _registrationModel.Password)" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="confirmPassword" class="form-label fw-bold">Confirmar contraseña</label>
+                        <InputText id="confirmPassword" type="password" class="form-control" @bind-Value="_registrationModel.ConfirmPassword" />
+                        <ValidationMessage For="@(() => _registrationModel.ConfirmPassword)" />
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm">
+                        <i class="bi bi-person-plus"></i> Registrarse
+                    </button>
+                </div>
+            </EditForm>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    ¿Ya tienes cuenta?
+                    <a href="/login" class="text-orange fw-bold">Inicia sesión</a>
+                </small>
             </div>
-
-            <div class="form-group mt-3">
-                <label for="email">Email:</label>
-                <InputText id="email" class="form-control" @bind-Value="_registrationModel.Email" />
-                <ValidationMessage For="@(() => _registrationModel.Email)" />
-            </div>
-
-            <button type="submit" class="btn btn-primary mt-3">Registrarse</button>
-        </EditForm>
+        </div>
     </div>
 </div>
 
@@ -39,14 +80,31 @@
         [StringLength(50, ErrorMessage = "El nombre no puede tener más de 50 caracteres")]
         public string Name { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El email no es válido")]
+        [Required(ErrorMessage = "El correo es obligatorio")]
+        [EmailAddress(ErrorMessage = "El correo no es válido")]
         public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El teléfono es obligatorio")]
+        [Phone(ErrorMessage = "El teléfono no es válido")]
+        public string Phone { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La ciudad es obligatoria")]
+        public string City { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La contraseña es obligatoria")]
+        [MinLength(6, ErrorMessage = "Debe tener al menos 6 caracteres")]
+        public string Password { get; set; } = string.Empty;
+
+        [Compare(nameof(Password), ErrorMessage = "Las contraseñas no coinciden")]
+        public string ConfirmPassword { get; set; } = string.Empty;
     }
 
     private async Task HandleValidSubmit()
     {
+        // Simular almacenamiento de nombre en sesión
         await SessionService.SetUserNameAsync(_registrationModel.Name);
-        NavigationManager.NavigateTo("/");
+
+        // Redirigir al dashboard o lista de eventos
+        NavigationManager.NavigateTo("/attendance");
     }
 }

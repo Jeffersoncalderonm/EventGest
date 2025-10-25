@@ -1,15 +1,28 @@
 ﻿@inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+@using EventGest.Shared
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar bg-dark text-white position-fixed vh-100" style="width: 250px;">
+        <EventGest.Shared.NavMenu />
+    </div>
+    <!-- Contenido principal -->
+    <main class="flex-grow-1" style="margin-left: 250px;">
+        <div class="top-row px-4 d-flex justify-content-end align-items-center border-bottom">
+            <a href="https://softline.com.co/quienes-somos/" target="_blank" class="btn btn-outline-primary btn-sm mx-2">
+                ¿Quiénes Somos?
+            </a>
+
+            <a href="/contact" class="btn btn-outline-success btn-sm mx-2">
+                Contáctanos
+            </a>
+
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank" class="btn btn-link text-muted mx-2">
+                About
+            </a>
         </div>
 
-        <article class="content px-4">
+        <article class="content px-4 py-3">
             @Body
         </article>
     </main>

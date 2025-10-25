@@ -1,41 +1,91 @@
-@using Microsoft.AspNetCore.Components.Routing
+@namespace EventGest.Shared
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Gestión de Eventos</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+
+<nav class="d-flex flex-column bg-dark text-white vh-100 position-fixed" style="width: 200px;">
+    <div class="p-3 border-bottom">
+        <a class="navbar-brand d-flex align-items-center text-white text-decoration-none" href="">
+            <i class="bi bi-shield-lock me-2"></i>
+            <span class="fs-5 fw-bold">EventGest</span> <small class="text-secondary ms-1">Admin</small>
+        </a>
+        
     </div>
-</div>
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Inicio
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="register">
-                <span class="oi oi-person" aria-hidden="true"></span> Registro
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="attendance">
-                <span class="oi oi-calendar" aria-hidden="true"></span> Mis Eventos
-            </NavLink>
-        </div>
-    </nav>
-</div>
+    <div class="flex-grow-1 overflow-auto mt-3">
+        <ul class="nav flex-column">
 
-@code {
-    private bool collapseNavMenu = true;
+            <!-- Inicio -->
+              <li class="nav-item">
+                <NavLink class="nav-link text-white w-100 d-flex align-items-center text-start" href="">
+                    <i class="bi bi-house-door me-2"></i>
+                    <span>Inicio</span>
+                </NavLink>
+            </li>
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
 
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
-}
+            <!-- Eventos -->
+            <li class="nav-item">
+                <button class="nav-link text-white w-100 text-start btn btn-toggle collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenuEventos"
+                        aria-expanded="false">
+                    <i class="bi bi-calendar-event me-2"></i> Eventos
+                </button>
+                <div class="collapse ps-4" id="submenuEventos">
+                    <NavLink class="nav-link text-white-50" href="/create-event">Crear Evento</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/list-event">Listado</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/attendance">Mis Eventos</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/type-pattern">Tipos Pauta</NavLink>
+                </div>
+            </li>
+
+            <!-- Participantes -->
+            <li class="nav-item">
+                <button class="nav-link text-white w-100 text-start btn btn-toggle collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenuParticipantes"
+                        aria-expanded="false">
+                    <i class="bi bi-people me-2"></i> Participantes
+                </button>
+                <div class="collapse ps-4" id="submenuParticipantes">
+                    <NavLink class="nav-link text-white-50" href="/register">Registro</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/list-inscriptions">Inscripciones</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/generate-badges">Escarapela</NavLink>
+                </div>
+            </li>
+
+            <!-- Logística -->
+            <li class="nav-item">
+                <button class="nav-link text-white w-100 text-start btn btn-toggle collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenuLogistica"
+                        aria-expanded="false">
+                    <i class="bi bi-geo-alt me-2"></i> Logística
+                </button>
+                <div class="collapse ps-4" id="submenuLogistica">
+                    <NavLink class="nav-link text-white-50" href="/facilities">Instalaciones</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/hoteles">Hoteles</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/aerolineas">Aerolíneas</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/disponibilidad">Disponibilidad</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/comisiones">Cotizaciones</NavLink>
+                </div>
+            </li>
+
+            <!-- Configuración -->
+            <li class="nav-item">
+                <button class="nav-link text-white w-100 text-start btn btn-toggle collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenuConfiguracion"
+                        aria-expanded="false">
+                    <i class="bi bi-gear me-2"></i> Configuración
+                </button>
+                <div class="collapse ps-4" id="submenuConfiguracion">
+                    <NavLink class="nav-link text-white-50" href="/auditoria">Auditoría</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/roles">Roles Usuarios</NavLink>
+                    <NavLink class="nav-link text-white-50" href="/credenciales">Credenciales</NavLink>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+

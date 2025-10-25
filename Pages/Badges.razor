@@ -1,0 +1,126 @@
+@page "/generate-badges"
+@using System.ComponentModel.DataAnnotations
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+            <h3 class="text-center text-orange mb-4">🎟️ Generación de Escarapelas y Códigos QR</h3>
+
+            @if (participants == null)
+            {
+                <div class="text-center">
+                    <p>Cargando participantes...</p>
+                </div>
+            }
+            else if (!participants.Any())
+            {
+                <div class="alert alert-warning text-center">
+                    No hay participantes inscritos todavía.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle shadow-sm">
+                        <thead class="table-dark text-center">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Evento</th>
+                                <th>Escarapela</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            @foreach (var p in participants)
+                            {
+                                <tr>
+                                    <td>@p.Name</td>
+                                    <td>@p.Email</td>
+                                    <td>@p.EventName</td>
+                                    <td>
+                                        @if (p.QRCodeBase64 != null)
+                                        {
+                                            <img src="data:image/png;base64,@p.QRCodeBase64" alt="QR" width="80" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No generado</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary me-2" @onclick="() => GenerateBadge(p)">
+                                            <i class="bi bi-qr-code"></i> Generar QR
+                                        </button>
+                                        <button class="btn btn-sm btn-success" @onclick="() => DownloadBadge(p)">
+                                            <i class="bi bi-printer"></i> Descargar
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="text-center mt-4">
+                <button class="btn btn-secondary px-4 py-2 rounded-pill" @onclick="GoToList">
+                    <i class="bi bi-arrow-left"></i> Volver a inscripciones
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Participant>? participants;
+
+    protected override void OnInitialized()
+    {
+        // 🔹 Datos simulados (más adelante puedes conectar con tu BD)
+        participants = new List<Participant>
+        {
+            new Participant { Name = "Laura Gómez", Email = "laura@example.com", EventName = "Conferencia Tech 2025" },
+            new Participant { Name = "Carlos Ruiz", Email = "carlos@example.com", EventName = "Festival de Software Libre" },
+            new Participant { Name = "María Torres", Email = "maria@example.com", EventName = "Taller de Desarrollo Web" }
+        };
+    }
+
+    private async Task GenerateBadge(Participant p)
+    {
+        // 🔹 Generar un código QR simple en base64 (simulado)
+        string data = $"{p.Name} - {p.Email} - {p.EventName}";
+        p.QRCodeBase64 = await GenerateQrBase64(data);
+    }
+
+    private async Task<string> GenerateQrBase64(string text)
+    {
+        // En un entorno real podrías usar una librería o API, aquí es simulado
+        byte[] fakeQr = System.Text.Encoding.UTF8.GetBytes($"QR:{text}");
+        return Convert.ToBase64String(fakeQr);
+    }
+
+    private async Task DownloadBadge(Participant p)
+    {
+        if (p.QRCodeBase64 == null)
+            await GenerateBadge(p);
+
+        // 🔹 Simular descarga
+        await JSRuntime.InvokeVoidAsync("alert", $"Descargando escarapela para {p.Name}");
+    }
+
+    private void GoToList()
+    {
+        NavigationManager.NavigateTo("/list-inscriptions");
+    }
+
+    private class Participant
+    {
+        [Required] public string Name { get; set; } = string.Empty;
+        [Required] public string Email { get; set; } = string.Empty;
+        public string EventName { get; set; } = string.Empty;
+        public string? QRCodeBase64 { get; set; }
+    }
+}

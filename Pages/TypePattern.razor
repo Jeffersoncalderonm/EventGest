@@ -1,0 +1,85 @@
+@page "/type-pattern"
+@using EventGest.Models
+@using EventGest.Services
+@inject ISessionService SessionService
+@inject NavigationManager NavigationManager
+
+<h3>Tipos de Pauta</h3>
+
+@if (_userName == null)
+{
+    <div class="alert alert-warning">
+        Por favor, <a href="/register">regístrate</a> para gestionar los tipos de pauta.
+    </div>
+}
+else
+{
+    <h4>Bienvenido, @_userName</h4>
+
+    <div class="card p-4 shadow mb-4">
+        <h5>Agregar nuevo tipo de pauta</h5>
+        <input class="form-control mb-2" placeholder="Nombre del tipo" @bind="nuevoTipo.Nombre" />
+        <textarea class="form-control mb-2" placeholder="Descripción" @bind="nuevoTipo.Descripcion"></textarea>
+        <button class="btn btn-primary" @onclick="AgregarTipo">Agregar tipo</button>
+    </div>
+
+    @if (tiposPauta.Any())
+    {
+        <table class="table table-striped shadow-sm">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tipo in tiposPauta)
+                {
+                    <tr>
+                        <td>@tipo.Nombre</td>
+                        <td>@tipo.Descripcion</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No hay tipos de pauta registrados aún.
+        </div>
+    }
+}
+
+@code {
+    private string? _userName;
+    private List<TipoPauta> tiposPauta = new();
+    private TipoPauta nuevoTipo = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _userName = await SessionService.GetUserNameAsync();
+    }
+
+    void AgregarTipo()
+    {
+        if (!string.IsNullOrWhiteSpace(nuevoTipo.Nombre))
+        {
+            tiposPauta.Add(new TipoPauta
+            {
+                Id = tiposPauta.Count + 1,
+                Nombre = nuevoTipo.Nombre,
+                Descripcion = nuevoTipo.Descripcion
+            });
+
+            nuevoTipo = new TipoPauta();
+        }
+    }
+
+    public class TipoPauta
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; } = string.Empty;
+        public string Descripcion { get; set; } = string.Empty;
+    }
+}

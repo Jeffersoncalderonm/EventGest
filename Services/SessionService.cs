@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using EventManagement.Models;
+using EventGest.Models;
 
-namespace EventManagement.Services
+namespace EventGest.Services
 {
     public interface ISessionService
     {
@@ -15,7 +15,7 @@ namespace EventManagement.Services
 
     public class SessionService : ISessionService
     {
-        private string _userName;
+        private string _userName = string.Empty;   // ← Inicializado para evitar null
         private readonly List<Event> _registeredEvents = new();
 
         public Task<string> GetUserNameAsync()
@@ -49,3 +49,4 @@ namespace EventManagement.Services
         }
     }
 }
+

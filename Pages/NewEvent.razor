@@ -1,0 +1,62 @@
+@page "/create-event"
+@using EventGest.Models
+@using EventGest.Services
+
+@inject EventService EventService
+
+<h3>Crear Evento</h3>
+
+<EditForm Model="@newEvent" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <InputText class="form-control" @bind-Value="newEvent.Title" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <InputTextArea class="form-control" @bind-Value="newEvent.Description" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <InputDate class="form-control" @bind-Value="newEvent.Date" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Lugar</label>
+        <InputText class="form-control" @bind-Value="newEvent.Location" />
+    </div>
+     <div class="mb-3">
+                 <label class="form-label">Hora</label>
+                 <input type="time" class="form-control"
+                  @bind="newEvent.EventTime"
+                  @bind:format="HH:mm" />
+      </div>
+
+     <div class="mb-3">
+            <label class="form-label">URL del evento</label>
+             <InputText class="form-control" @bind-Value="newEvent.Url" />
+     </div>
+
+    <div class="mb-3">
+             <label class="form-label">Capacidad</label>
+             <InputNumber class="form-control" @bind-Value="newEvent.MaxAttendees" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Crear Evento</button>
+</EditForm>
+
+
+@code {
+    private Event newEvent = new Event();
+
+    private async Task HandleValidSubmit()
+    {
+        await EventService.AddEventAsync(newEvent);
+        Console.WriteLine($"Evento creado: {newEvent.Title}");
+        // Aquí puedes redirigir al listado de eventos si quieres
+    }
+}

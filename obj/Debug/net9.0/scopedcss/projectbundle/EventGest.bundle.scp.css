@@ -1,0 +1,185 @@
+/* /Layout/MainLayout.razor.rz.scp.css */
+.page[b-67r5to252s] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main[b-67r5to252s] {
+    flex: 1;
+}
+
+.sidebar[b-67r5to252s] {
+    background-color: #212529;
+}
+
+
+.top-row[b-67r5to252s] {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row[b-67r5to252s]  a, .top-row[b-67r5to252s]  .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row[b-67r5to252s]  a:hover, .top-row[b-67r5to252s]  .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .top-row[b-67r5to252s]  a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+@media (max-width: 640.98px) {
+    .top-row[b-67r5to252s] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-67r5to252s]  a, .top-row[b-67r5to252s]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page[b-67r5to252s] {
+        flex-direction: row;
+    }
+
+    .sidebar[b-67r5to252s] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-row[b-67r5to252s] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row.auth[b-67r5to252s]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    .top-row[b-67r5to252s], article[b-67r5to252s] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+/* /Shared/NavMenu.razor.rz.scp.css */
+/* NavMenu.razor.css - Ajustes para alinear iconos y normalizar <a> y <button> */
+
+/* --- Mantener estilos previos --- */
+.navbar-toggler[b-9tyghnm6l8] {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.top-row[b-9tyghnm6l8] {
+    min-height: 3.5rem;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.navbar-brand[b-9tyghnm6l8] {
+    font-size: 1.1rem;
+}
+
+/* --- Iconos: quitar margen extra (usa utilitarias me-2 si quieres espacio) --- */
+.bi[b-9tyghnm6l8] {
+    display: inline-flex;        /* mejor usar inline-flex para centrar su contenido */
+    width: 1.25rem;
+    height: 1.25rem;
+    /* quitar margin-right para no duplicar espaciado */
+    margin-right: 0;
+    vertical-align: middle;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- Normalizar apariencia de elementos clicables del nav (a y button) --- */
+.nav .nav-link[b-9tyghnm6l8] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 1rem;   /* controla la altura con padding, no con line-height */
+    gap: 0.5rem;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Icono con ancho fijo para mantener la columna alineada */
+.nav .nav-link i[b-9tyghnm6l8],
+.nav .nav-link .bi[b-9tyghnm6l8] {
+    width: 22px;            /* ajusta a tu preferencia */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Subitems dentro de collapse: ligeros ajustes y menor peso */
+[b-9tyghnm6l8] .nav-item .collapse .nav-link {
+    color: #ffffff !important;
+    font-weight: 400;
+    font-size: 0.9rem;
+    padding-left: 2rem;    /* sangría para subniveles */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+/* Hover en subitems */
+[b-9tyghnm6l8] .nav-item .collapse .nav-link:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffffff !important;
+}
+
+/* Activo - mayor especificidad para el enlace activo */
+.nav-item[b-9tyghnm6l8]  a.active,
+.nav .nav-link.active[b-9tyghnm6l8] {
+    background-color: rgba(255,255,255,0.12);
+    color: #fff !important;
+}
+
+/* Ajustes de espaciado de li */
+.nav-item[b-9tyghnm6l8] {
+    padding-bottom: 0.25rem;
+}
+
+.nav-item:first-of-type[b-9tyghnm6l8] {
+    padding-top: 1rem;
+}
+
+.nav-item:last-of-type[b-9tyghnm6l8] {
+    padding-bottom: 1rem;
+}
+
+
+
+@media (min-width: 641px) {
+    .navbar-toggler[b-9tyghnm6l8] {
+        display: none;
+    }
+
+    .nav-scrollable[b-9tyghnm6l8] {
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}

@@ -1,6 +1,6 @@
 @page "/attendance"
-@using EventManagement.Models
-@using EventManagement.Services
+@using EventGest.Models
+@using EventGest.Services
 @inject ISessionService SessionService
 @inject NavigationManager NavigationManager
 
@@ -40,7 +40,7 @@ else
     {
         <div class="alert alert-info">
             No te has registrado en ningún evento todavía.
-            <a href="/">Ver eventos disponibles</a>
+            <a href="list-event">Ver eventos disponibles</a>
         </div>
     }
 }

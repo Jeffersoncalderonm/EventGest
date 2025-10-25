@@ -1,0 +1,118 @@
+@page "/list-inscriptions"
+@using System.ComponentModel.DataAnnotations
+@inject NavigationManager NavigationManager
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+            <h3 class="text-center text-orange mb-4">👥 Listado de Inscripciones</h3>
+
+            @if (participants == null)
+            {
+                <div class="text-center">
+                    <p>Cargando inscripciones...</p>
+                </div>
+            }
+            else if (!participants.Any())
+            {
+                <div class="alert alert-warning text-center">
+                    No hay participantes registrados aún.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover shadow-sm align-middle">
+                        <thead class="table-dark text-center">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Ciudad</th>
+                                <th>Evento inscrito</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            @foreach (var p in participants)
+                            {
+                                <tr>
+                                    <td>@p.Name</td>
+                                    <td>@p.Email</td>
+                                    <td>@p.Phone</td>
+                                    <td>@p.City</td>
+                                    <td>@p.EventName</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary me-2" @onclick="() => EditParticipant(p)">
+                                            <i class="bi bi-pencil-square"></i> Editar
+                                        </button>
+                                        <button class="btn btn-sm btn-danger me-2" @onclick="() => DeleteParticipant(p)">
+                                            <i class="bi bi-trash"></i> Eliminar
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" @onclick="() => ViewDetails(p)">
+                                            <i class="bi bi-eye"></i> Ver
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="text-center mt-4">
+                <button class="btn btn-success px-4 py-2 rounded-pill shadow-sm" @onclick="GoToRegister">
+                    <i class="bi bi-person-plus"></i> Registrar nuevo participante
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Participant>? participants;
+
+    protected override void OnInitialized()
+    {
+        // 🔹 Datos simulados — más adelante podrás conectarlo con tu base de datos
+        participants = new List<Participant>
+        {
+            new Participant { Name = "Laura Gómez", Email = "laura@example.com", Phone = "3105554433", City = "Medellín", EventName = "Conferencia Tech 2025" },
+            new Participant { Name = "Carlos Ruiz", Email = "carlos@example.com", Phone = "3157892211", City = "Bogotá", EventName = "Festival de Software Libre" },
+            new Participant { Name = "María Torres", Email = "maria@example.com", Phone = "3009998765", City = "Cali", EventName = "Taller de Desarrollo Web" }
+        };
+    }
+
+    private void EditParticipant(Participant p)
+    {
+        // Aquí puedes redirigir a una página de edición o abrir un modal
+        Console.WriteLine($"Editar participante: {p.Name}");
+    }
+
+    private void DeleteParticipant(Participant p)
+    {
+        participants?.Remove(p);
+    }
+
+    private void ViewDetails(Participant p)
+    {
+        // Aquí puedes redirigir o mostrar detalles en pantalla
+        Console.WriteLine($"Ver detalles de: {p.Name}");
+    }
+
+    private void GoToRegister()
+    {
+        NavigationManager.NavigateTo("/register");
+    }
+
+    private class Participant
+    {
+        [Required]
+        public string Name { get; set; } = string.Empty;
+        [Required, EmailAddress]
+        public string Email { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        public string EventName { get; set; } = string.Empty;
+    }
+}

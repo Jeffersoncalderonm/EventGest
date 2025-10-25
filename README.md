@@ -1,6 +1,6 @@
-# EventEase - Aplicación de Gestión de Eventos en Blazor
+# Eventgest - Aplicación de Gestión de Eventos en Blazor
 
-EventEase es una aplicación web moderna desarrollada con Blazor WebAssembly que permite a los usuarios explorar, registrarse y gestionar eventos de manera eficiente.
+Eventgest es una aplicación web moderna desarrollada con Blazor WebAssembly que permite a los usuarios explorar, registrarse y gestionar eventos de manera eficiente.
 
 ## 🌟 Características Principales
 
@@ -21,19 +21,28 @@ EventEase es una aplicación web moderna desarrollada con Blazor WebAssembly que
 ## 📁 Estructura del Proyecto
 
 ```
-EventManagement/
+EventGest/
 ├── Components/
-│   └── EventCard.razor       # Componente reutilizable para mostrar eventos
+│   └── EventCard.razor           # Componente reutilizable para mostrar eventos
 ├── Models/
-│   └── Event.cs             # Modelo de datos para eventos
+│   └── Event.cs                 # Modelo de datos para eventos
 ├── Pages/
-│   ├── Index.razor          # Página principal con lista de eventos
-│   ├── Register.razor       # Formulario de registro
-│   └── Attendance.razor     # Página de eventos registrados
+│   ├── Index.razor              # Página principal con resumen del sistema
+│   ├── CreateEvent.razor        # Formulario para crear nuevos eventos
+│   ├── ListEvent.razor          # Listado general de eventos registrados
+│   ├── Attendance.razor         # Página para ver eventos a los que el usuario está inscrito
+│   ├── Register.razor           # Registro de participantes o usuarios
+│   ├── Badges.razor             # Generación de escarapelas para los asistentes
+│   ├── TypePattern.razor        # Gestión de tipos o categorías de eventos
+│   ├── Hotels.razor             # Gestión de hoteles asociados
+│   ├── Airlines.razor           # Control de aerolíneas y logística de vuelos
+│   ├── Commissions.razor        # Módulo de gestión de comisiones o cotizaciones
+│   └── Audit.razor              # Página para auditoría y control de roles
 ├── Services/
-│   └── SessionService.cs    # Servicio de gestión de sesión
+│   └── SessionService.cs        # Servicio de gestión de sesión y almacenamiento local
 └── Shared/
-    └── NavMenu.razor        # Menú de navegación
+    ├── NavMenu.razor            # Menú lateral de navegación
+    └── MainLayout.razor         # Estructura general con barra superior y contenido principal
 ```
 
 ## 🚀 Instalación y Ejecución
@@ -46,8 +55,8 @@ EventManagement/
 
 2. **Clonar el Repositorio**
    ```bash
-   git clone https://github.com/soufian3raki/EventEase-Event-Management-Application-in-Blazor.git
-   cd EventEase
+   git clone https://github.com
+   cd EventGest
    ```
 
 3. **Ejecutar la Aplicación**
@@ -101,25 +110,10 @@ EventManagement/
 - [ ] Calendario de eventos
 - [ ] Exportación de eventos a calendario personal
 
-## 🤝 Contribución
 
-Las contribuciones son bienvenidas. Por favor, sigue estos pasos:
 
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
 
-## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
 
-## 👤 Autor
 
-**Soufiane**
-- GitHub: [@soufian3raki](https://github.com/soufian3raki)
 
----
-
-Desarrollado con ❤️ y Blazor
