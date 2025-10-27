@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Awb+gQ2gJMA=",
+  "dgSpecHash": "Kj3Lf10TX6U=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Jefferson\\Desktop\\EventGest\\EventGest.csproj",
+  "projectFilePath": "C:\\Users\\Jefferson\\Desktop\\EventGestgit\\EventGest\\EventGest.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Jefferson\\.nuget\\packages\\microsoft.aspnetcore.authorization\\9.0.0-rc.2.24474.3\\microsoft.aspnetcore.authorization.9.0.0-rc.2.24474.3.nupkg.sha512",
     "C:\\Users\\Jefferson\\.nuget\\packages\\microsoft.aspnetcore.components\\9.0.0-rc.2.24474.3\\microsoft.aspnetcore.components.9.0.0-rc.2.24474.3.nupkg.sha512",

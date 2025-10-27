@@ -79,7 +79,6 @@
 
     protected override void OnInitialized()
     {
-        // 🔹 Datos simulados (más adelante puedes conectar con tu BD)
         participants = new List<Participant>
         {
             new Participant { Name = "Laura Gómez", Email = "laura@example.com", EventName = "Conferencia Tech 2025" },
@@ -90,16 +89,15 @@
 
     private async Task GenerateBadge(Participant p)
     {
-        // 🔹 Generar un código QR simple en base64 (simulado)
         string data = $"{p.Name} - {p.Email} - {p.EventName}";
         p.QRCodeBase64 = await GenerateQrBase64(data);
     }
 
-    private async Task<string> GenerateQrBase64(string text)
+    // 🔹 corregido para no generar advertencia
+    private Task<string> GenerateQrBase64(string text)
     {
-        // En un entorno real podrías usar una librería o API, aquí es simulado
         byte[] fakeQr = System.Text.Encoding.UTF8.GetBytes($"QR:{text}");
-        return Convert.ToBase64String(fakeQr);
+        return Task.FromResult(Convert.ToBase64String(fakeQr));
     }
 
     private async Task DownloadBadge(Participant p)
@@ -107,7 +105,6 @@
         if (p.QRCodeBase64 == null)
             await GenerateBadge(p);
 
-        // 🔹 Simular descarga
         await JSRuntime.InvokeVoidAsync("alert", $"Descargando escarapela para {p.Name}");
     }
 

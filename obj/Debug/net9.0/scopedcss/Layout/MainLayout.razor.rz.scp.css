@@ -1,19 +1,19 @@
-.page[b-67r5to252s] {
+.page[b-6vhedklcxs] {
     position: relative;
     display: flex;
     flex-direction: column;
 }
 
-main[b-67r5to252s] {
+main[b-6vhedklcxs] {
     flex: 1;
 }
 
-.sidebar[b-67r5to252s] {
+.sidebar[b-6vhedklcxs] {
     background-color: #212529;
 }
 
 
-.top-row[b-67r5to252s] {
+.top-row[b-6vhedklcxs] {
     background-color: #f7f7f7;
     border-bottom: 1px solid #d6d5d5;
     justify-content: flex-end;
@@ -22,56 +22,56 @@ main[b-67r5to252s] {
     align-items: center;
 }
 
-    .top-row[b-67r5to252s]  a, .top-row[b-67r5to252s]  .btn-link {
+    .top-row[b-6vhedklcxs]  a, .top-row[b-6vhedklcxs]  .btn-link {
         white-space: nowrap;
         margin-left: 1.5rem;
         text-decoration: none;
     }
 
-    .top-row[b-67r5to252s]  a:hover, .top-row[b-67r5to252s]  .btn-link:hover {
+    .top-row[b-6vhedklcxs]  a:hover, .top-row[b-6vhedklcxs]  .btn-link:hover {
         text-decoration: underline;
     }
 
-    .top-row[b-67r5to252s]  a:first-child {
+    .top-row[b-6vhedklcxs]  a:first-child {
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
 @media (max-width: 640.98px) {
-    .top-row[b-67r5to252s] {
+    .top-row[b-6vhedklcxs] {
         justify-content: space-between;
     }
 
-    .top-row[b-67r5to252s]  a, .top-row[b-67r5to252s]  .btn-link {
+    .top-row[b-6vhedklcxs]  a, .top-row[b-6vhedklcxs]  .btn-link {
         margin-left: 0;
     }
 }
 
 @media (min-width: 641px) {
-    .page[b-67r5to252s] {
+    .page[b-6vhedklcxs] {
         flex-direction: row;
     }
 
-    .sidebar[b-67r5to252s] {
+    .sidebar[b-6vhedklcxs] {
         width: 250px;
         height: 100vh;
         position: sticky;
         top: 0;
     }
 
-    .top-row[b-67r5to252s] {
+    .top-row[b-6vhedklcxs] {
         position: sticky;
         top: 0;
         z-index: 1;
     }
 
-    .top-row.auth[b-67r5to252s]  a:first-child {
+    .top-row.auth[b-6vhedklcxs]  a:first-child {
         flex: 1;
         text-align: right;
         width: 0;
     }
 
-    .top-row[b-67r5to252s], article[b-67r5to252s] {
+    .top-row[b-6vhedklcxs], article[b-6vhedklcxs] {
         padding-left: 2rem !important;
         padding-right: 1.5rem !important;
     }

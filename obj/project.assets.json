@@ -1762,11 +1762,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Jefferson\\Desktop\\EventGest\\EventGest.csproj",
+      "projectUniqueName": "C:\\Users\\Jefferson\\Desktop\\EventGestgit\\EventGest\\EventGest.csproj",
       "projectName": "EventGest",
-      "projectPath": "C:\\Users\\Jefferson\\Desktop\\EventGest\\EventGest.csproj",
+      "projectPath": "C:\\Users\\Jefferson\\Desktop\\EventGestgit\\EventGest\\EventGest.csproj",
       "packagesPath": "C:\\Users\\Jefferson\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Jefferson\\Desktop\\EventGest\\obj\\",
+      "outputPath": "C:\\Users\\Jefferson\\Desktop\\EventGestgit\\EventGest\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Jefferson\\AppData\\Roaming\\NuGet\\NuGet.Config"

@@ -1,21 +1,21 @@
 /* NavMenu.razor.css - Ajustes para alinear iconos y normalizar <a> y <button> */
 
 /* --- Mantener estilos previos --- */
-.navbar-toggler[b-9tyghnm6l8] {
+.navbar-toggler[b-5ss1r9xnnk] {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-.top-row[b-9tyghnm6l8] {
+.top-row[b-5ss1r9xnnk] {
     min-height: 3.5rem;
     background-color: rgba(0,0,0,0.4);
 }
 
-.navbar-brand[b-9tyghnm6l8] {
+.navbar-brand[b-5ss1r9xnnk] {
     font-size: 1.1rem;
 }
 
 /* --- Iconos: quitar margen extra (usa utilitarias me-2 si quieres espacio) --- */
-.bi[b-9tyghnm6l8] {
+.bi[b-5ss1r9xnnk] {
     display: inline-flex;        /* mejor usar inline-flex para centrar su contenido */
     width: 1.25rem;
     height: 1.25rem;
@@ -28,7 +28,7 @@
 }
 
 /* --- Normalizar apariencia de elementos clicables del nav (a y button) --- */
-.nav .nav-link[b-9tyghnm6l8] {
+.nav .nav-link[b-5ss1r9xnnk] {
     display: flex;
     align-items: center;
     width: 100%;
@@ -44,8 +44,8 @@
 }
 
 /* Icono con ancho fijo para mantener la columna alineada */
-.nav .nav-link i[b-9tyghnm6l8],
-.nav .nav-link .bi[b-9tyghnm6l8] {
+.nav .nav-link i[b-5ss1r9xnnk],
+.nav .nav-link .bi[b-5ss1r9xnnk] {
     width: 22px;            /* ajusta a tu preferencia */
     display: inline-flex;
     justify-content: center;
@@ -53,7 +53,7 @@
 }
 
 /* Subitems dentro de collapse: ligeros ajustes y menor peso */
-[b-9tyghnm6l8] .nav-item .collapse .nav-link {
+[b-5ss1r9xnnk] .nav-item .collapse .nav-link {
     color: #ffffff !important;
     font-weight: 400;
     font-size: 0.9rem;
@@ -66,39 +66,39 @@
 }
 
 /* Hover en subitems */
-[b-9tyghnm6l8] .nav-item .collapse .nav-link:hover {
+[b-5ss1r9xnnk] .nav-item .collapse .nav-link:hover {
     background-color: rgba(255,255,255,0.15);
     color: #ffffff !important;
 }
 
 /* Activo - mayor especificidad para el enlace activo */
-.nav-item[b-9tyghnm6l8]  a.active,
-.nav .nav-link.active[b-9tyghnm6l8] {
+.nav-item[b-5ss1r9xnnk]  a.active,
+.nav .nav-link.active[b-5ss1r9xnnk] {
     background-color: rgba(255,255,255,0.12);
     color: #fff !important;
 }
 
 /* Ajustes de espaciado de li */
-.nav-item[b-9tyghnm6l8] {
+.nav-item[b-5ss1r9xnnk] {
     padding-bottom: 0.25rem;
 }
 
-.nav-item:first-of-type[b-9tyghnm6l8] {
+.nav-item:first-of-type[b-5ss1r9xnnk] {
     padding-top: 1rem;
 }
 
-.nav-item:last-of-type[b-9tyghnm6l8] {
+.nav-item:last-of-type[b-5ss1r9xnnk] {
     padding-bottom: 1rem;
 }
 
 
 
 @media (min-width: 641px) {
-    .navbar-toggler[b-9tyghnm6l8] {
+    .navbar-toggler[b-5ss1r9xnnk] {
         display: none;
     }
 
-    .nav-scrollable[b-9tyghnm6l8] {
+    .nav-scrollable[b-5ss1r9xnnk] {
         height: calc(100vh - 3.5rem);
         overflow-y: auto;
     }

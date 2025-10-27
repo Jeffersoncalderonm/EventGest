@@ -1,17 +1,17 @@
 self.assetsManifest = {
-  "version": "+qn9Ofbn",
+  "version": "O5QZ7Jc1",
   "assets": [
     {
-      "hash": "sha256-BTiEQyeC9PowE2WG20e52F6QhiDItftqM7Y1Fwgo9UI=",
+      "hash": "sha256-cUXJ79P+pfU3e3enw128Wyheawl3KchCQXWV8E2bmbQ=",
       "url": "EventGest.styles.css"
     },
     {
-      "hash": "sha256-LhRHSeteSn5WkGIYH++5RhwOrK4KFWdEjNdKrqeF8ag=",
-      "url": "_framework/EventGest.ib90xddski.wasm"
+      "hash": "sha256-NPkpz6ypUsQ4zjgFkmH8iDZqTegZbOwqymnL47H4vnY=",
+      "url": "_framework/EventGest.0xx2pie792.wasm"
     },
     {
-      "hash": "sha256-bgH787X9N16dfDYIX+085zejv4tvXPFYFpa2GZBDLkw=",
-      "url": "_framework/EventGest.is9s2f8mwn.pdb"
+      "hash": "sha256-NNS6u2WNCyN6DTLvbp3UZeJO7Lny7lvcaUUrYoijvZA=",
+      "url": "_framework/EventGest.o72c2rf7a8.pdb"
     },
     {
       "hash": "sha256-r4OdPsk3joNGAiHa+LDbnEJ5M2XU0hhDPipF6T8Pt1I=",
@@ -770,7 +770,7 @@ self.assetsManifest = {
       "url": "_framework/WindowsBase.vy2l5u79y6.wasm"
     },
     {
-      "hash": "sha256-bNHOjq5wPOqn6IoPuEWFfdQPcfHA/SxTePLcetp9qCw=",
+      "hash": "sha256-/ftBgBsL4IK4PZ93m4Q+s8STGFcTob/flFTsHjqk+io=",
       "url": "_framework/blazor.boot.json"
     },
     {

@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "EventGest",
   "resources": {
-    "hash": "sha256-oXOPzWXm4xxNKCjXTqcKf3p6DAf6hPwjX+6vSDu2WaE=",
+    "hash": "sha256-FcuNB0q/JeXtstuNd+5AgNK79GqO/08zUE7b0EtMxY8=",
     "fingerprinting": {
       "Microsoft.AspNetCore.Authorization.bpmvnis5p1.wasm": "Microsoft.AspNetCore.Authorization.wasm",
       "Microsoft.AspNetCore.Components.46zr6p1ke0.wasm": "Microsoft.AspNetCore.Components.wasm",
@@ -201,8 +201,8 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "EventGest.ib90xddski.wasm": "EventGest.wasm",
-      "EventGest.is9s2f8mwn.pdb": "EventGest.pdb"
+      "EventGest.0xx2pie792.wasm": "EventGest.wasm",
+      "EventGest.o72c2rf7a8.pdb": "EventGest.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.9ih887ebfz.js": "sha256-oS7IRiQoVt9ThQ7Y2UM3XoeY0JqPD02cg9IvRdufn2w="
@@ -412,10 +412,10 @@
       "WindowsBase.vy2l5u79y6.wasm": "sha256-ufB9Mo5joMyUs3DzXWWBFFIZNEVrt6h9N5stYB6Oln4=",
       "mscorlib.xd6mv31d55.wasm": "sha256-1YSLR2eZt3ceALFV//vZUF2AloxVil3VlrW1zZYPSEI=",
       "netstandard.kaml52uspo.wasm": "sha256-HLEwBpLfzKw2/zGSVzHzFJxznCkt/WIjahrziiMrOpA=",
-      "EventGest.ib90xddski.wasm": "sha256-LhRHSeteSn5WkGIYH++5RhwOrK4KFWdEjNdKrqeF8ag="
+      "EventGest.0xx2pie792.wasm": "sha256-NPkpz6ypUsQ4zjgFkmH8iDZqTegZbOwqymnL47H4vnY="
     },
     "pdb": {
-      "EventGest.is9s2f8mwn.pdb": "sha256-bgH787X9N16dfDYIX+085zejv4tvXPFYFpa2GZBDLkw="
+      "EventGest.o72c2rf7a8.pdb": "sha256-NNS6u2WNCyN6DTLvbp3UZeJO7Lny7lvcaUUrYoijvZA="
     }
   },
   "cacheBootResources": true,
